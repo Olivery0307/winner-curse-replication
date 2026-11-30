@@ -1,0 +1,6 @@
+seed=20261130
+outer_runs=1000
+bootstrap_draws=1000
+experiments_per_run=30
+significance=0.05
+two_sided_positive_cutoff=1.9599639845400534
