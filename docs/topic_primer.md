@@ -67,5 +67,5 @@ Suppose one feature's true effect is zero and its measurement happens to be posi
 
 ## Sources
 
-- [Final project requirements](<Final project requirements.pdf>), pp. 1–2.
-- Minyong R. Lee and Milan Shen, *Winner's Curse: Bias Estimation for Total Effects of Features in Online Controlled Experiments* (KDD 2018), especially Sections 3–4, pp. 492–496 in [the supplied paper](<winner curse_upload.pdf>).
+- [Final project requirements](<../references/Final project requirements.pdf>), pp. 1–2.
+- Minyong R. Lee and Milan Shen, *Winner's Curse: Bias Estimation for Total Effects of Features in Online Controlled Experiments* (KDD 2018), especially Sections 3–4, pp. 492–496 in [the supplied paper](<../references/winner curse_upload.pdf>).

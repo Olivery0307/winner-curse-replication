@@ -64,4 +64,4 @@ These patterns reproduce the paper's visual conclusion: a large upward shift in 
 
 > We replicated the paper's Section 4 simulation design with the assignment's required 1,000 bootstrap draws per run. Our Table 1 means and Figures 3–5 reproduce the winner's curse and the improvement from the proposed correction. Our Table 2 shows the same relative performance of the intervals, although numerical coverage is not identical; the largest discrepancy is the naive 90% interval (91.5% versus 87.8% in the paper).
 
-Sources: [Final project requirements](<Final project requirements.pdf>), pp. 1–2; Lee and Shen, *Winner's Curse: Bias Estimation for Total Effects of Features in Online Controlled Experiments*, Sections 3–4 and Tables 1–2 in [the supplied paper](<winner curse_upload.pdf>).
+Sources: [Final project requirements](<../references/Final project requirements.pdf>), pp. 1–2; Lee and Shen, *Winner's Curse: Bias Estimation for Total Effects of Features in Online Controlled Experiments*, Sections 3–4 and Tables 1–2 in [the supplied paper](<../references/winner curse_upload.pdf>).

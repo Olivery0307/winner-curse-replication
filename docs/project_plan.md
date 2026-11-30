@@ -82,5 +82,5 @@ Section 3.4 is terse about the percentile construction and uses `Normal(X_i, W_i
 
 ## Sources
 
-- [Final project requirements](<Final project requirements.pdf>), pp. 1–2.
-- Lee and Shen, *Winner's Curse: Bias Estimation for Total Effects of Features in Online Controlled Experiments* (KDD 2018), Sections 3–4 and Tables 1–2 in [the supplied paper](<winner curse_upload.pdf>).
+- [Final project requirements](<../references/Final project requirements.pdf>), pp. 1–2.
+- Lee and Shen, *Winner's Curse: Bias Estimation for Total Effects of Features in Online Controlled Experiments* (KDD 2018), Sections 3–4 and Tables 1–2 in [the supplied paper](<../references/winner curse_upload.pdf>).
