@@ -86,20 +86,26 @@ Effects are in percent. The code is in `winner_curse_replication.ipynb`, and Sec
 
 ### 4.2 Bias of the estimators
 
-**Table 1.** Summary of each estimator over 1,000 rounds (reproduces Table 1 of Lee and Shen, 2018). Quartiles use linear interpolation.
+**Table 1.** Summary of each estimator over 1,000 rounds, ours against the paper's (reproduces Table 1 of Lee and Shen, 2018). Our quartiles use linear interpolation.
 
-| Statistic | Min | Q1 | Median | Mean | Q3 | Max | Paper mean |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| $\lvert A \rvert$ | 0 | 3 | 4 | 4.29 | 5 | 10 | 4.19 |
-| $S_A$ | 0.00 | 4.65 | 6.64 | 6.97 | 9.10 | 20.18 | 6.72 |
-| $\hat T_{\text{cond}}$ | 0.00 | 3.83 | 5.56 | 5.87 | 7.70 | 16.82 | 5.63 |
-| $\hat T$ | −4.43 | 1.95 | 3.77 | 4.12 | 6.14 | 16.24 | 3.86 |
-| $T_A$ | −0.27 | 2.68 | 4.14 | 4.21 | 5.49 | 11.22 | 4.07 |
-| $\beta$ | 1.44 | 2.41 | 2.73 | 2.74 | 3.05 | 4.84 | 2.73 |
+| Statistic | Source | Min | Q1 | Median | Mean | Q3 | Max |
+|---|---|---:|---:|---:|---:|---:|---:|
+| $\lvert A \rvert$ | Ours | 0 | 3 | 4 | 4.29 | 5 | 10 |
+| | Paper | 0 | 3 | 4 | 4.19 | 5 | 10 |
+| $S_A$ | Ours | 0.00 | 4.65 | 6.64 | 6.97 | 9.10 | 20.18 |
+| | Paper | 0 | 4.31 | 6.45 | 6.72 | 8.88 | 19.49 |
+| $\hat T_{\text{cond}}$ | Ours | 0.00 | 3.83 | 5.56 | 5.87 | 7.70 | 16.82 |
+| | Paper | 0 | 3.58 | 5.35 | 5.63 | 7.58 | 17.43 |
+| $\hat T$ | Ours | −4.43 | 1.95 | 3.77 | 4.12 | 6.14 | 16.24 |
+| | Paper | −3.62 | 1.62 | 3.64 | 3.86 | 6.00 | 16.19 |
+| $T_A$ | Ours | −0.27 | 2.68 | 4.14 | 4.21 | 5.49 | 11.22 |
+| | Paper | −0.25 | 2.57 | 3.90 | 4.07 | 5.40 | 11.51 |
+| $\beta$ | Ours | 1.44 | 2.41 | 2.73 | 2.74 | 3.05 | 4.84 |
+| | Paper | 1.47 | 2.42 | 2.72 | 2.73 | 3.06 | 4.23 |
 
 The ordering matches the paper. On average the naive total is 2.76 above the true total, the conditional correction is 1.65 above, and the proposed correction is 0.09 below. The mean of $S_A - T_A$ is 2.758, against 2.740 from equation (3), so the bias formula holds in our simulation.
 
-Our means are not identical to the paper's. The standard errors of our means are about 0.06 to 0.10, and our $S_A$, $\hat T_{\text{cond}}$, $\hat T$ and $T_A$ means sit 2.2 to 2.6 standard errors above the paper's. The paper's means carry their own Monte Carlo error as well, so the gap is borderline. It is in line with us selecting slightly more experiments per round (4.29 vs 4.19). Since the paper does not report a seed, we focus on patterns and not exact values.
+Our means are not identical to the paper's. The standard errors of our means are about 0.06 to 0.10, and our $S_A$, $\hat T_{\text{cond}}$, $\hat T$ and $T_A$ means sit 2.2 to 2.6 standard errors above the paper's. The paper's means carry their own Monte Carlo error as well, so the gap is borderline. It is in line with us selecting slightly more experiments per round (4.29 vs 4.19). The full rows show the same thing: our quartiles for these four statistics are shifted up by a similar small amount (about 0.1 to 0.35), while the whole distribution of $\beta$ lines up closely with the paper's. Min and max values come from single extreme rounds, so we do not read much into their differences. Since the paper does not report a seed, we focus on patterns and not exact values.
 
 **Figures 1 to 3.** Estimate against true total $T_A$ for each round, with a $y = x$ reference line and point size showing $\lvert A \rvert$. All three use the same axis range.
 
@@ -132,7 +138,7 @@ Figure 1 sits almost entirely above the line, Figure 2 shifts down but still mos
 
 The plain bootstrap is far below target at every level, with only 62.4% coverage at 95%. It is built from the observed $X_i$, which already carry the selection noise, so the interval sits too high. Replaying the same 1,000 rounds confirmed this: every miss had the true total below the interval (e.g. 538 of 538 misses at 90%).
 
-The debiased bootstrap is within about one point of the paper at every level. It undercovers at 70% and 80% in both our results and the paper's, so this seems to come from the method and not our code.
+The debiased bootstrap is within about one point of the paper at every level. It undercovers at 70% and 80% in both our results and the paper's, which the paper also notes, so this seems to come from the method and not our code.
 
 The naive interval is the one result that differs from the paper by more than sampling noise: 0.915 against 0.878 at 90%. With 1,000 rounds the standard error is about 0.009, so a 3.7 point gap is unlikely to be chance, and the bootstrap size cannot explain it because the naive interval does not use the bootstrap. A separate run of 100,000 rounds gave 0.908 (standard error 0.001), which confirms our value under our setup. One possible explanation is that the paper computed this interval differently from the printed formula, but the paper does not give enough detail to check.
 
