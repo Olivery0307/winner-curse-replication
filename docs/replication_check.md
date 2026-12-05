@@ -46,7 +46,7 @@ Each cell is `paper / notebook`.
 | 90% | 0.878 / 0.915 | 0.449 / 0.462 | 0.896 / 0.894 |
 | 95% | 0.966 / 0.974 | 0.605 / 0.624 | 0.968 / 0.964 |
 
-The debiased bootstrap column closely follows the paper at every target level. The largest gap is the **90% naive interval: 0.915 versus 0.878**, or 3.7 percentage points. The smaller bootstrap size cannot explain that particular gap because the naive interval does not use bootstrap draws. As a diagnostic, an additional 100,000-run simulation of the naive interval under the documented design gave about **0.910** coverage at 90%, close to the notebook's 0.915. The paper does not provide enough implementation detail or a random seed to determine why its reported value is lower. The report should disclose this difference.
+The debiased bootstrap column closely follows the paper at every target level. The largest gap is the **90% naive interval: 0.915 versus 0.878**, or 3.7 percentage points. The smaller bootstrap size cannot explain that particular gap because the naive interval does not use bootstrap draws. As a diagnostic, an additional 100,000-run simulation of the naive interval under the documented design gave **0.908** coverage at 90% (notebook Section 10), close to the notebook's 0.915. The paper does not provide enough implementation detail or a random seed to determine why its reported value is lower. The report should disclose this difference.
 
 ## Figures 3–5: pattern check
 
