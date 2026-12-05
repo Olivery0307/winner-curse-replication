@@ -47,7 +47,7 @@ Since $a_i$ is unknown, the paper plugs in $X_i$:
 
 $$\hat\beta = \sum_{i=1}^{n} \sigma_i \, \phi\!\left(b - \frac{X_i}{\sigma_i}\right), \qquad \hat T = S_A - \hat\beta. \tag{4}$$
 
-$\hat T$ estimates the expected bias of the selection process, not the noise in a specific round. In one round it can miss in either direction, and it can be negative when nothing is launched, but on average it should be close to $E[T_A]$.
+$\hat T$ estimates the expected bias of the selection process, not the noise in a specific round. In one round it can miss in either direction, and it can be negative when nothing is launched, but on average it should be close to $E[T_A]$. Section 4.3 checks what happens if the sum only covers launched experiments.
 
 ### 3.4 Conditional correction
 
@@ -63,9 +63,9 @@ The paper compares three intervals for $T_A$. Coverage is the share of rounds wh
 
 **Naive.** $S_A \pm z_{1-\alpha/2} \sum_{i \in A} \sigma_i$, as printed in the paper. A standard error for a sum of independent estimates would normally be $\sqrt{\sum \sigma_i^2}$, so this interval is wider than the textbook version.
 
-**Bootstrap.** Within a round, draw $X_i^* \sim N(X_i, \sigma_i^2)$ for all experiments, reselect with the same cutoff to get $A^*$, and record $\sum_{i \in A^*} X_i$, with the observed $X_i$ standing in for the unknown truth. The interval is the percentile interval of these values (Efron and Tibshirani, 1993).
+**Bootstrap.** Within a round, draw $X_i^{\ast} \sim N(X_i, \sigma_i^2)$ for all experiments, reselect with the same cutoff to get $A^{\ast}$, and record $\sum_{i \in A^{\ast}} X_i$, with the observed $X_i$ standing in for the unknown truth. The interval is the percentile interval of these values (Efron and Tibshirani, 1993).
 
-**Debiased bootstrap.** The same draws, but recording $\hat T^* = S_{A^*} - \sum_i \sigma_i \phi(b - X_i^*/\sigma_i)$.
+**Debiased bootstrap.** The same draws, but recording $\hat T^{\ast} = S_{A^{\ast}} - \sum_i \sigma_i \phi(b - X_i^{\ast}/\sigma_i)$.
 
 ### 3.6 Implementation choices
 
@@ -103,7 +103,7 @@ Effects are in percent. The code is in `winner_curse_replication.ipynb`, and Sec
 | $\beta$ | Ours | 1.44 | 2.41 | 2.73 | 2.74 | 3.05 | 4.84 |
 | | Paper | 1.47 | 2.42 | 2.72 | 2.73 | 3.06 | 4.23 |
 
-The ordering matches the paper. On average the naive total is 2.76 above the true total, the conditional correction is 1.65 above, and the proposed correction is 0.09 below. The mean of $S_A - T_A$ is 2.758, against 2.740 from equation (3), so the bias formula holds in our simulation.
+The ordering matches the paper. On average the naive total is 2.76 above the true total, the conditional correction is 1.65 above, and the proposed correction is 0.09 below. The mean of $S_A - T_A$ is 2.758, against 2.740 from equation (3) (equation (2) in the paper), so the bias formula holds in our simulation.
 
 Our means are not identical to the paper's. The standard errors of our means are about 0.06 to 0.10, and our $S_A$, $\hat T_{\text{cond}}$, $\hat T$ and $T_A$ means sit 2.2 to 2.6 standard errors above the paper's. The paper's means carry their own Monte Carlo error as well, so the gap is borderline. It is in line with us selecting slightly more experiments per round (4.29 vs 4.19). The full rows show the same thing: our quartiles for these four statistics are shifted up by a similar small amount (about 0.1 to 0.35), while the whole distribution of $\beta$ lines up closely with the paper's. Min and max values come from single extreme rounds, so we do not read much into their differences. Since the paper does not report a seed, we focus on patterns and not exact values.
 
@@ -125,9 +125,23 @@ Our means are not identical to the paper's. The standard errors of our means are
 
 Figure 1 sits almost entirely above the line, Figure 2 shifts down but still mostly overestimates, and Figure 3 is centered on the line, as in the paper. The spread in Figure 3 is still wide because the correction removes the average bias and not the noise in each round.
 
-### 4.3 Interval coverage
+### 4.3 Why the correction needs every experiment
 
-**Table 3.** Coverage of each interval, shown as paper / ours (reproduces Table 2 of Lee and Shen, 2018).
+Equation (4) sums over all 30 experiments, including the ones that were not launched. To see whether this matters, we also tried subtracting the bias term only for launched experiments, $S_A - \sum_{i \in A} \sigma_i \phi(b - X_i/\sigma_i)$, on the same 1,000 rounds. This comparison is our own and is not in the paper.
+
+**Table 3.** Mean of each correction over the same 1,000 rounds.
+
+| Correction | Mean | Mean − true total |
+|---|---:|---:|
+| Bias term for launched experiments only | 6.25 | +2.03 |
+| Bias term for all experiments (proposed $\hat T$) | 4.12 | −0.09 |
+| True total $T_A$ | 4.21 | |
+
+Launched experiments make up only 0.73 of the average bias estimate of 2.85 (about 25%), so dropping the rest leaves most of the bias in place. Each term in equation (4) is an average over repeated runs, covering both the runs where that experiment passes and the runs where it does not. When an experiment does pass, its actual overestimate is much larger than its term, and the terms from experiments that did not pass this time make up the difference.
+
+### 4.4 Interval coverage
+
+**Table 4.** Coverage of each interval, shown as paper / ours (reproduces Table 2 of Lee and Shen, 2018).
 
 | Target | Naive | Bootstrap | Debiased bootstrap |
 |---:|---:|---:|---:|
@@ -146,7 +160,7 @@ The naive interval is the one result that differs from the paper by more than sa
 
 We replicated the Section 4 simulation and found the same patterns as the paper. Adding up the significant results overstated the true total by about 2.8 on a true total of about 4.2, the proposed correction removed almost all of this bias on average, and the bias formula matched the simulated bias to within 0.02.
 
-The most useful thing we learned is why the conditional correction falls short. It looks more careful because it adjusts each launched feature, but it relies on the same inflated estimates it is trying to correct. The proposed correction avoids this by looking at the selection rule across all experiments, which in practice means a team has to keep the results of the features it did not launch. We also saw that a bootstrap that ignores selection gives intervals that look reasonable but sit too high, and that debiasing each bootstrap draw fixes most of the problem.
+The most useful thing we learned is why the conditional correction falls short. It looks more careful because it adjusts each launched feature, but it relies on the same inflated estimates it is trying to correct. The proposed correction avoids this by looking at the selection rule across all experiments, which in practice means a team has to keep the results of the features it did not launch. When we subtracted the bias term only for launched experiments, the average stayed at 6.25, so most of the correction comes from experiments that were not launched. We also saw that a bootstrap that ignores selection gives intervals that look reasonable but sit too high, and that debiasing each bootstrap draw fixes most of the problem.
 
 The method has several limitations. It assumes normal estimates with known standard deviations, while in practice $\sigma_i$ is estimated. It treats effects as additive, which may not hold when features interact or lifts are large (Kohavi et al., 2020). It models launch decisions as one rule on one metric. It is accurate on average but can be off by several points in a single round, as Figure 3 shows. Finally, the set of experiments has to be fixed before looking at results, since choosing which experiments to include afterward adds a bias this method does not cover. On our side, we used 1,000 bootstrap draws instead of 160,000, and without the paper's seed exact values cannot be matched.
 
