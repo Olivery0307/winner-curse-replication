@@ -4,7 +4,7 @@ STAT GR5293-006 Design and Analysis of Online Experiments, Final Project, Fall 2
 
 | Name | UNI | Contribution |
 |---|---|---|
-| Chung-Yeh Yang | [UNI] | Simulation implementation and testing |
+| Chung-Yeh Yang | cy2816 | Simulation implementation and testing |
 | Nan Tang (Gigi) Wu | nw2608 | Report write-up |
 
 ## 1. Context
@@ -35,7 +35,7 @@ Write $X_i = a_i + \sigma_i Z_i$ with $Z_i$ standard normal. Then
 
 $$S_A - T_A = \sum_{i=1}^{n} \sigma_i Z_i \, \mathbf{1}\{X_i/\sigma_i > b\}, \tag{2}$$
 
-so an experiment adds its noise to the total only when it is selected, which is more likely when $Z_i$ is large. Using $E[Z\,\mathbf{1}\{Z > c\}] = \phi(c)$ for a standard normal, the expected bias is
+so an experiment adds its noise to the total only when it is selected, which is more likely when $Z_i$ is large. Experiment $i$ is selected when $Z_i > b - a_i/\sigma_i$, and for a standard normal $E[Z\,\mathbf{1}\{Z > c\}] = \phi(c)$, so taking the expectation of (2) gives
 
 $$\beta = E[S_A - T_A] = \sum_{i=1}^{n} \sigma_i \, \phi\!\left(b - \frac{a_i}{\sigma_i}\right). \tag{3}$$
 
@@ -47,7 +47,7 @@ Since $a_i$ is unknown, the paper plugs in $X_i$:
 
 $$\hat\beta = \sum_{i=1}^{n} \sigma_i \, \phi\!\left(b - \frac{X_i}{\sigma_i}\right), \qquad \hat T = S_A - \hat\beta. \tag{4}$$
 
-$\hat T$ estimates the expected bias of the selection process, not the noise in a specific round. In one round it can miss in either direction, and it can be negative when nothing is launched, but on average it should be close to $E[T_A]$. Section 4.3 checks what happens if the sum only covers launched experiments.
+$\hat\beta$ estimates the average bias of the selection process and not the noise in a specific round, so $\hat T$ targets $E[T_A]$. In one round it can miss in either direction, and it can be negative when nothing is launched, but on average it should be close to $E[T_A]$. The derivation treats $\sigma_i$ as known, and the paper notes it still holds when the estimated standard deviation is independent of $X_i$. Section 4.3 checks what happens if the sum only covers launched experiments.
 
 ### 3.4 Conditional correction
 
@@ -55,7 +55,7 @@ The paper also compares a per-experiment correction. Given that experiment $i$ p
 
 $$\hat T_{\text{cond}} = S_A - \sum_{i \in A} \sigma_i \frac{\phi(u_i)}{1 - \Phi(u_i)}, \qquad u_i = b - \frac{X_i}{\sigma_i}. \tag{5}$$
 
-The paper shows this still overestimates. Our explanation is the plug-in step: every launched experiment has $X_i/\sigma_i > b$, so the plugged-in $u_i$ is always negative, and the formula treats each experiment as if it passed easily. The borderline experiments that only passed because of noise need the most correction, but their inflated $X_i$ hides this.
+The paper argues that this estimator targets a different quantity, the effects of experiments given that they were selected, and so does not account for the risk of false discoveries. Our own reading points to the plug-in step. Since experiment $i$ is selected with probability $1-\Phi(u_i)$, the expected size of this correction with the true $a_i$ would be exactly $\beta$. With $X_i$ plugged in, every launched experiment has $X_i/\sigma_i > b$, so the plugged-in $u_i$ is always negative, and the formula treats each experiment as if it passed easily. The borderline experiments that only passed because of noise need the most correction, but their inflated $X_i$ hides this.
 
 ### 3.5 Confidence intervals
 
@@ -103,7 +103,7 @@ Effects are in percent. The code is in `winner_curse_replication.ipynb`, and Sec
 | $\beta$ | Ours | 1.44 | 2.41 | 2.73 | 2.74 | 3.05 | 4.84 |
 | | Paper | 1.47 | 2.42 | 2.72 | 2.73 | 3.06 | 4.23 |
 
-The ordering matches the paper. On average the naive total is 2.76 above the true total, the conditional correction is 1.65 above, and the proposed correction is 0.09 below. The mean of $S_A - T_A$ is 2.758, against 2.740 from equation (3) (equation (2) in the paper), so the bias formula holds in our simulation.
+The ordering matches the paper. In Table 1 the naive mean is 6.97 against a true mean of 4.21, an average overestimate of 2.76, which is close to the mean of $\beta$ (2.74). This means the bias formula in equation (3) (equation (2) in the paper) holds in our simulation. The conditional correction (5.87) is still 1.65 above the true mean, while the proposed correction (4.12) is 0.09 below it.
 
 Our means are not identical to the paper's. The standard errors of our means are about 0.06 to 0.10, and our $S_A$, $\hat T_{\text{cond}}$, $\hat T$ and $T_A$ means sit 2.2 to 2.6 standard errors above the paper's. The paper's means carry their own Monte Carlo error as well, so the gap is borderline. It is in line with us selecting slightly more experiments per round (4.29 vs 4.19). The full rows show the same thing: our quartiles for these four statistics are shifted up by a similar small amount (about 0.1 to 0.35), while the whole distribution of $\beta$ lines up closely with the paper's. Min and max values come from single extreme rounds, so we do not read much into their differences. Since the paper does not report a seed, we focus on patterns and not exact values.
 
