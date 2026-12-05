@@ -4,7 +4,7 @@ STAT GR5293-006 Design and Analysis of Online Experiments, Final Project, Fall 2
 
 | Name | UNI | Contribution |
 |---|---|---|
-| Chung-Yeh Yang | cy2816 | Simulation implementation and testing |
+| Chung-Yeh Yang | cy2816 | Paper selection, simulation implementation and testing |
 | Nan Tang (Gigi) Wu | nw2608 | Methodology review and report write-up |
 
 ## 1. Context
