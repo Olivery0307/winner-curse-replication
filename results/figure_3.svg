@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="620" viewBox="0 0 720 620">
 <rect width="100%" height="100%" fill="white"/>
 <style>text{font-family:Arial,sans-serif;fill:#222}.axis{stroke:#444;stroke-width:1.4}.grid{stroke:#ddd;stroke-width:1}</style>
-<text x="360.0" y="27" text-anchor="middle" font-size="18">Naive estimate S_A versus true effect</text>
+<text x="360.0" y="27" text-anchor="middle" font-size="18">Naive total S<tspan baseline-shift='sub' font-size='12'>A</tspan> versus true effect</text>
 <line class="grid" x1="90.00" y1="50" x2="90.00" y2="535"/>
 <line class="grid" x1="90" y1="535.00" x2="690" y2="535.00"/>
 <text x="90.00" y="557" text-anchor="middle" font-size="13">-5</text>
@@ -1029,6 +1029,6 @@
 <circle cx="269.35" cy="348.20" r="3.95" fill="#3287b3" fill-opacity="0.10" stroke="#2176a5" stroke-opacity="0.45" stroke-width="0.8"/>
 <circle cx="219.20" cy="413.21" r="2.65" fill="#3287b3" fill-opacity="0.10" stroke="#2176a5" stroke-opacity="0.45" stroke-width="0.8"/>
 <circle cx="318.86" cy="268.43" r="5.25" fill="#3287b3" fill-opacity="0.10" stroke="#2176a5" stroke-opacity="0.45" stroke-width="0.8"/>
-<text x="390.0" y="595" text-anchor="middle" font-size="16">True effect T_A (%)</text>
-<text x="25" y="292.5" transform="rotate(-90 25 292.5)" text-anchor="middle" font-size="16">Naive estimate S_A (%)</text>
+<text x="390.0" y="595" text-anchor="middle" font-size="16">True total T<tspan baseline-shift="sub" font-size="12">A</tspan> (%)</text>
+<text x="25" y="292.5" transform="rotate(-90 25 292.5)" text-anchor="middle" font-size="16">Naive total S<tspan baseline-shift='sub' font-size='12'>A</tspan> (%)</text>
 </svg>
