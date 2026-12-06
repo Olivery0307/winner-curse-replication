@@ -1,0 +1,32 @@
+{
+  "outer_runs": 1000,
+  "bootstrap_misses": {
+    "0.7": {
+      "below": 838,
+      "above": 0,
+      "inside": 162
+    },
+    "0.8": {
+      "below": 741,
+      "above": 0,
+      "inside": 259
+    },
+    "0.9": {
+      "below": 538,
+      "above": 0,
+      "inside": 462
+    },
+    "0.95": {
+      "below": 376,
+      "above": 0,
+      "inside": 624
+    }
+  },
+  "selected_only": {
+    "correction_mean": 6.2460286414424555,
+    "launched_bias_mean": 0.7265553888769535,
+    "proposed_mean": 4.1209135920219735,
+    "truth_mean": 4.214144233978938,
+    "full_bias_mean": 2.851670438297435
+  }
+}
